@@ -1,0 +1,4 @@
+*.o
+!gfx2.o
+project
+save.txt
