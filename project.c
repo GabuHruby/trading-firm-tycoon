@@ -10,9 +10,9 @@
 #include "gfx2.h"
 #include "game.h"
 #include "visuals.h"
-#include "upgrades.h"
-#include "events.h"
-#include "save.h"
+//#include "upgrades.h"
+//#include "events.h"
+//#include "save.h"
 
 #define SAVE_FILE "save.txt"
 #define FPS 33000 //30 FPS 
@@ -31,13 +31,13 @@ int main(){
 	int running = 1;
 	double last, next_save;
 
-	srand(time());
-	game_init(g);
+	srand(time(NULL));
+	//game_init(&g);
 	g.screen = SCREEN_TITLE;
-	g.save_exists = save_exists(SAVE_FILE);
+	//g.save_exists = save_exists(SAVE_FILE);
 	
 	gfx_open(WIN_W, WIN_H, "TRADING FIRM TYCOON!");
-	visuals_init(v);
+	visuals_init(&v);
 
 	last = get_time();
 	next_save = AUTO_SAVE;
@@ -50,13 +50,13 @@ int main(){
 		while(gfx_event_waiting()){
 			char c = gfx_wait();
 			if(c == 1){
-				handle_click(&g, gfx_xpos(), gfx_ypos(), &running); //here or no?
+				//handle_click(&g, gfx_xpos(), gfx_ypos(), &running); //here or no?
 			}
 			else{
-				handle_key(&g, c, &running);
+				//handle_key(&g, c, &running);
 			}
 		}
-
+/*
 		//game loop (off on title screen)
 		if(g.screen != SCREEN_TITLE){
 			game_update(&g, dt);
@@ -65,7 +65,7 @@ int main(){
 				next_autosave = g.time + AUTO_SAVE;
 			}
 		}
-
+*/
 		show_visuals(&v, &g);
 		usleep(FPS);
 	}

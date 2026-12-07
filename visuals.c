@@ -4,11 +4,13 @@
 */
 
 #include <stdio.h>
+#include <string.h>
+#include "gfx2.h"
 #include "visuals.h"
 
 //funcs used whithin file only (jacob said not to use static funcs)
 
-void set_color(ColorId c){
+void set_color(CID c){
 	switch(c){
 		case C_BG: gfx_color(10, 20, 30); break;
 		case C_PANEL: gfx_color(20, 30, 35); break;
@@ -26,12 +28,33 @@ void set_color(ColorId c){
 	}
 }
 
+void use_font(Visuals *v, FID f){
+	//default
+	char *name = "6x13";
+	int w = 6, h = 13;
+
+	if(v->font = f) return;
+
+	switch(f){
+		case F_SMALL: name = "6x13"; w = 6; h = 13; break;
+		case F_BODY: name = "9x15"; w = 9; h = 15; break;
+		case F_BOLD: name = "9x15bold"; w = 9; h = 15; break;
+		case F_MED: name = "10x20"; w = 10; h = 20; break;
+		case F_BIG: name = "10x20";    w = 10; h = 20; break;
+	}
+	
+	gfx_changefont(name);
+	v->font = f; v->fw = w; v->fh = h;
+}
 
 //TITLE SCREEN
 void draw_title(Visuals *v, Game *g){
 	int cx = WIN_W/2;
 	
 	//Add a trendline up for visuals if time permits
+	
+	draw_text_center(v, F_BIG, C_WHITE, cx, 120, "TRADING FIRM TYCOON");
+
 }
 
 //DESK SCREEN
@@ -49,32 +72,54 @@ void draw_ipo(Visuals *v, Game *g){
 	return;
 }
 
+//GENERAL OBJECT CREATORS
+//the draw str func is used to draw text larger than the max available in gfx
+void draw_str(Visuals *v, int x, int y, char *s){
+	gfx_text(x, y, s);
+	//BIG will draw twice next to each other to make it seem bold.
+	if(v->font = F_BIG){
+		gfx_text((x+1), y, s);
+	}
+}
 
+void draw_text(Visuals *v, FID f, CID c, int x, int y, char *s){
+	use_font(v, f);
+	set_color(c);
+	draw_str(v, x, y, s);
+}
 
+void draw_text_center(Visuals *v, FID f, CID c, int cx, int cy, char *s){
+	use_font(v, f);
+	set_color(c);
+
+	int left_x = cx - (strlen(s) * v->fw) / 2;
+	int base_y = cy + (v->fh) / 2;
+	draw_str(v, left_x, base_y, s);
+}
 
 //PUBLIC funcs
 void visuals_init(Visuals *v){
 	v->last_screen = SCREEN_NONE;
-	r->font = FONT_NONE; //both are enums, change so that they are also enums?
-	r->fw = 6;
-	r->fh = 13;
+	v->font = FONT_NONE; //both are enums, change so that they are also enums?
+	v->fw = 6;
+	v->fh = 13;
 	gfx_clear_color(0, 10, 30);
 }
 
 void show_visuals(Visuals *v, Game *g){ //pointer or struct
 
 	//clear when switching screen only to limit flickering
-	if(g->screen != r->last_screen){
+	if(g->screen != v->last_screen){
 		gfx_clear_color(13, 17, 23);
 		gfx_clear();
-		r->last_screen=g->screen;
+		v->last_screen=g->screen;
 	}
 
 	switch(g->screen){
-		case SCREEN_TITLE: //make title break;
-		case SCREEN_DESK: //make desk break;
-		case SCREEN_RESEARCH: //make research break;
-		case SCREEN_IPO: //make IPO break;
+		case SCREEN_TITLE: draw_title(v, g);  break;
+		case SCREEN_DESK: draw_desk(v, g); break;
+		case SCREEN_RESEARCH: draw_research(v, g); break;
+		case SCREEN_IPO: draw_ipo(v, g); break;
 	}
 	gfx_flush();
 }

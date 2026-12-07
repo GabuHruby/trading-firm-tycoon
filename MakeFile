@@ -1,0 +1,30 @@
+# Gabriel Porto Hruby
+# MakeFile
+ 
+project: project.o game.o upgrades.o market.o events.o save.o visuals.o gfx2.o
+	gcc project.o game.o upgrades.o market.o events.o save.o visuals.o gfx2.o -lX11 -lm -o project
+ 
+project.o: project.c game.h visuals.h upgrades.h events.h save.h gfx2.h
+	gcc -c project.c
+ 
+game.o: game.c game.h upgrades.h market.h events.h
+	gcc -c game.c
+ 
+upgrades.o: upgrades.c upgrades.h game.h
+	gcc -c upgrades.c
+ 
+market.o: market.c market.h game.h
+	gcc -c market.c
+ 
+events.o: events.c events.h game.h
+	gcc -c events.c
+ 
+save.o: save.c save.h game.h
+	gcc -c save.c
+ 
+visuals.o: visuals.c render.h game.h upgrades.h market.h gfx2.h
+	gcc -c visuals.c
+ 
+clean:
+	rm -f project.o game.o upgrades.o market.o events.o save.o visuals.o project
+ 

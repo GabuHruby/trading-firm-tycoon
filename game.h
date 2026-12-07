@@ -2,6 +2,8 @@
  * Gabriel Porto Hruby
  * game.h
 */
+#ifndef GAME_H
+#define GAME_H
 
 #define NUM_PROD 8
 #define NUM_UPG 8
@@ -67,9 +69,10 @@ typedef struct{
 	double last_click;
 	Producer producers[NUM_PROD];
 	Upgrade upgrades[NUM_UPG];
-	EventQueue events;
+	EventsQueue events;
 	GameScreen screen;
 	char news[96];
 	double news_wait;
 } Game;
 
+#endif
