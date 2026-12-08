@@ -8,7 +8,7 @@
 
 #include "game.h"
 
-
+void find_hit_panel(Game *g, int x, int y);
 void handle_click(Game *g, int x, int y, int *running);
 void handle_key(Game *g, char c, int *running);
 

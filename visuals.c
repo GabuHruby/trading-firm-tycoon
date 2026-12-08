@@ -35,7 +35,7 @@ void use_font(Visuals *v, FID f){
 	char *name = "6x13";
 	int w = 6, h = 13;
 
-	if(v->font = f) return;
+	if(v->font == f) return;
 
 	switch(f){
 		case F_SMALL: name = "6x13"; w = 6; h = 13; break;
@@ -55,12 +55,25 @@ void draw_title(Visuals *v, Game *g){
 	
 	//Add a trendline up for visuals if time permits
 	
+	int start_x = cx-150; //start x for object
+	int objects_w = WIN_W / 3.1;
+
 	draw_text_center(v, F_BIG, C_WHITE, cx, 120, "TRADING FIRM TYCOON");
 	set_color(C_GREEN);
-	gfx_fill_rectangle(cx-140, 140, 280, 3);
+	gfx_fill_rectangle(start_x, 140, objects_w, 3);
 	draw_text_center(v, F_BODY, C_GREY_LT, cx, 160, "from one intern to a hedge fund");
 	
-	draw_button(v, rect_make(WIN_W/2 - 150, 360, 280, 54), C_GREEN_DK, C_GREEN, C_GREEN, F_BIG, "NEW FIRM");
+	int button_h = WIN_H / 13;
+	int start_y = WIN_H / 2.1;
+
+	draw_button(v, rect_make(start_x, start_y, objects_w, button_h), C_GREEN_DK, C_GREEN, C_GREEN, F_BIG, "NEW FIRM");
+	if(g->save_exists){
+		draw_button(v, rect_make(start_x, start_y + 80, objects_w, button_h), C_BLUE_DK, C_BLUE, C_BLUE, F_BIG, "CONTINUE");
+	}else{
+		draw_button(v, rect_make(start_x, start_y + 160, objects_w, button_h), C_PANEL, C_GREY, C_GREY, F_BIG, "CONTINUE");
+	}
+	draw_button(v, rect_make(start_x, start_y + 160, objects_w, button_h), C_PANEL, C_BORDER, C_GREY_LT, F_BIG, "QUIT");
+	draw_text_center(v, F_SMALL, C_GREY_LT, cx, WIN_H - 24, "Gabriel Hruby - CSE 20311 Fundamentals of Computing - Lab 11");
 }
 
 //DESK SCREEN
@@ -84,6 +97,9 @@ Rect rect_make(int x, int y, int w, int h){
 	a.x = x; a.y = y; a.w = w; a.h = h;
 	return a;
 }
+
+//ALL RECTS (need these so that I can use the same ones for collision detection!
+
 
 void draw_button(Visuals *v, Rect a, CID bg, CID border, CID fc, FID f, char *s){
 	draw_panel(a, bg, border);

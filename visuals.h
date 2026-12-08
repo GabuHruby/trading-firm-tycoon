@@ -10,6 +10,11 @@
 #define WIN_H 700
 #define WIN_W 1000
 
+typedef enum { HIT_NONE, 
+} HitType;
+
+typedef struct ( HitType type; int index; ) Hit;
+
 //struct for rect to be easier to work with since the visuals will use a LOT of rectangles
 typedef struct { int x, y, w, h; } Rect;
 
