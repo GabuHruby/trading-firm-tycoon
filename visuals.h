@@ -10,10 +10,9 @@
 #define WIN_H 700
 #define WIN_W 1000
 
-typedef enum { HIT_NONE, 
-} HitType;
+typedef enum { HIT_NONE, HIT_TITLE_NEW, HIT_TITLE_CONTINUE, HIT_TITLE_QUIT }  HitType;
 
-typedef struct ( HitType type; int index; ) Hit;
+typedef struct { HitType type; int index; } Hit;
 
 //struct for rect to be easier to work with since the visuals will use a LOT of rectangles
 typedef struct { int x, y, w, h; } Rect;
@@ -41,7 +40,9 @@ void set_color(CID c);
 void set_font(Visuals *v, FID f);
 
 //general objects (many of the blocks build on each other)
+int rect_contains(Rect a, int x, int y);
 Rect rect_make(int x, int y, int w, int h);
+Rect rect_title(int idx);
 
 void draw_outline(Rect a, CID c);
 void draw_fill(Rect a, CID c);

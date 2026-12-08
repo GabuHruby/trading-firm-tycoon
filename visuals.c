@@ -61,18 +61,15 @@ void draw_title(Visuals *v, Game *g){
 	draw_text_center(v, F_BIG, C_WHITE, cx, 120, "TRADING FIRM TYCOON");
 	set_color(C_GREEN);
 	gfx_fill_rectangle(start_x, 140, objects_w, 3);
-	draw_text_center(v, F_BODY, C_GREY_LT, cx, 160, "from one intern to a hedge fund");
-	
-	int button_h = WIN_H / 13;
-	int start_y = WIN_H / 2.1;
+	draw_text_center(v, F_BODY, C_GREY_LT, cx, 160, "from one intern to a hedge fund");	
 
-	draw_button(v, rect_make(start_x, start_y, objects_w, button_h), C_GREEN_DK, C_GREEN, C_GREEN, F_BIG, "NEW FIRM");
+	draw_button(v, rect_title(0), C_GREEN_DK, C_GREEN, C_GREEN, F_BIG, "NEW FIRM");
 	if(g->save_exists){
-		draw_button(v, rect_make(start_x, start_y + 80, objects_w, button_h), C_BLUE_DK, C_BLUE, C_BLUE, F_BIG, "CONTINUE");
+		draw_button(v, rect_title(1), C_BLUE_DK, C_BLUE, C_BLUE, F_BIG, "CONTINUE");
 	}else{
-		draw_button(v, rect_make(start_x, start_y + 160, objects_w, button_h), C_PANEL, C_GREY, C_GREY, F_BIG, "CONTINUE");
+		draw_button(v, rect_title(1), C_PANEL, C_GREY, C_GREY, F_BIG, "NO SAVE FOUND");
 	}
-	draw_button(v, rect_make(start_x, start_y + 160, objects_w, button_h), C_PANEL, C_BORDER, C_GREY_LT, F_BIG, "QUIT");
+	draw_button(v, rect_title(2), C_PANEL, C_BORDER, C_GREY_LT, F_BIG, "QUIT");
 	draw_text_center(v, F_SMALL, C_GREY_LT, cx, WIN_H - 24, "Gabriel Hruby - CSE 20311 Fundamentals of Computing - Lab 11");
 }
 
@@ -92,14 +89,25 @@ void draw_ipo(Visuals *v, Game *g){
 }
 
 //GENERAL OBJECT CREATORS
+int rect_contains(Rect a, int x, int y){
+	return (a.x < x && a.y < y && a.x+a.w > x && a.y+a.h > y);
+}
+
 Rect rect_make(int x, int y, int w, int h){
 	Rect a;
 	a.x = x; a.y = y; a.w = w; a.h = h;
 	return a;
 }
 
-//ALL RECTS (need these so that I can use the same ones for collision detection!
+//ALL RECTS (need these so that I can use the same ones for collision detection!)
 
+Rect rect_title(int idx){
+	int start_x = WIN_W/2 -150; //start x for object
+	int objects_w = WIN_W / 3.1;
+	int button_h = WIN_H / 13;
+	int start_y = WIN_H / 2.1;
+	return rect_make(start_x, start_y + idx * 80, objects_w, button_h);
+}
 
 void draw_button(Visuals *v, Rect a, CID bg, CID border, CID fc, FID f, char *s){
 	draw_panel(a, bg, border);
