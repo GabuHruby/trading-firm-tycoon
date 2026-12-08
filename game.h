@@ -58,6 +58,8 @@ typedef struct{
 	double cash;
 	double run_earned; //tot even with spending
 	double click_base;
+	double click_mult;
+	double global_mult;
 	double income;
 	int rep;
 	int buy_amount;
@@ -74,5 +76,11 @@ typedef struct{
 	char news[96];
 	double news_wait;
 } Game;
+
+void set_producer(Producer *p, char *name, double cost, double rate);
+void producers_init(Game *g);
+
+void game_init(Game *g);
+void game_update(Game *g, double dt);
 
 #endif

@@ -31,7 +31,7 @@ void handle_click(Game *g, int x, int y, int *running){
 
 	switch(h.type){
 		case HIT_TITLE_NEW:
-			//game_init(g);
+			game_init(g);
 			g->screen = SCREEN_DESK;
 			break;
 		case HIT_TITLE_CONTINUE:
