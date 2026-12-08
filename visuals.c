@@ -24,6 +24,8 @@ void set_color(CID c){
 		case C_GOLD_DK: gfx_color(70, 50, 15); break;
 		case C_BLUE: gfx_color(90, 165, 255); break;
 		case C_BLUE_DK: gfx_color(20, 40, 75); break;
+		case C_GREY: gfx_color(70, 80, 90); break;
+		case C_GREY_LT: gfx_color(140, 150, 160); break;
 		case C_WHITE: gfx_color(255, 255, 255); break;
 	}
 }
@@ -54,7 +56,11 @@ void draw_title(Visuals *v, Game *g){
 	//Add a trendline up for visuals if time permits
 	
 	draw_text_center(v, F_BIG, C_WHITE, cx, 120, "TRADING FIRM TYCOON");
-
+	set_color(C_GREEN);
+	gfx_fill_rectangle(cx-140, 140, 280, 3);
+	draw_text_center(v, F_BODY, C_GREY_LT, cx, 160, "from one intern to a hedge fund");
+	
+	draw_button(v, rect_make(WIN_W/2 - 150, 360, 280, 54), C_GREEN_DK, C_GREEN, C_GREEN, F_BIG, "NEW FIRM");
 }
 
 //DESK SCREEN
@@ -73,6 +79,33 @@ void draw_ipo(Visuals *v, Game *g){
 }
 
 //GENERAL OBJECT CREATORS
+Rect rect_make(int x, int y, int w, int h){
+	Rect a;
+	a.x = x; a.y = y; a.w = w; a.h = h;
+	return a;
+}
+
+void draw_button(Visuals *v, Rect a, CID bg, CID border, CID fc, FID f, char *s){
+	draw_panel(a, bg, border);
+	draw_text_center(v, f, fc, a.x + a.w / 2, a.y + a.h/2, s);
+}
+
+void draw_panel(Rect a, CID bg, CID border){
+	draw_fill(a, bg);
+	draw_outline(a, border);
+}
+
+void draw_fill(Rect a, CID c){
+	set_color(c);
+	gfx_fill_rectangle(a.x, a.y, a.w, a.h);
+}
+
+void draw_outline(Rect a, CID c){
+	set_color(c);
+	gfx_rectangle(a.x, a.y, a.w-1, a.h-1);
+}
+
+
 //the draw str func is used to draw text larger than the max available in gfx
 void draw_str(Visuals *v, int x, int y, char *s){
 	gfx_text(x, y, s);
@@ -113,6 +146,14 @@ void show_visuals(Visuals *v, Game *g){ //pointer or struct
 		gfx_clear_color(13, 17, 23);
 		gfx_clear();
 		v->last_screen=g->screen;
+		if(g->screen == SCREEN_TITLE){
+			draw_title(v, g);
+		}
+	}
+	
+	if (g->screen == SCREEN_TITLE) {
+		gfx_flush();
+   		return;
 	}
 
 	switch(g->screen){
@@ -121,6 +162,7 @@ void show_visuals(Visuals *v, Game *g){ //pointer or struct
 		case SCREEN_RESEARCH: draw_research(v, g); break;
 		case SCREEN_IPO: draw_ipo(v, g); break;
 	}
+	
 	gfx_flush();
 }
 

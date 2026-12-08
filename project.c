@@ -10,6 +10,7 @@
 #include "gfx2.h"
 #include "game.h"
 #include "visuals.h"
+#include "input_handler.h"
 //#include "upgrades.h"
 //#include "events.h"
 //#include "save.h"
@@ -50,10 +51,10 @@ int main(){
 		while(gfx_event_waiting()){
 			char c = gfx_wait();
 			if(c == 1){
-				//handle_click(&g, gfx_xpos(), gfx_ypos(), &running); //here or no?
+				handle_click(&g, gfx_xpos(), gfx_ypos(), &running);
 			}
 			else{
-				//handle_key(&g, c, &running);
+				handle_key(&g, c, &running);
 			}
 		}
 /*

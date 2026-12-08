@@ -15,7 +15,7 @@ typedef struct { int x, y, w, h; } Rect;
 
 //All colors
 typedef enum{
-	C_BG, C_PANEL, C_BORDER, C_TEXT, C_GREEN, C_GREEN_DK, C_RED, C_RED_DK, C_GOLD, C_GOLD_DK, C_BLUE, C_BLUE_DK, C_WHITE
+	C_BG, C_PANEL, C_BORDER, C_TEXT, C_GREEN, C_GREEN_DK, C_RED, C_RED_DK, C_GOLD, C_GOLD_DK, C_BLUE, C_BLUE_DK, C_GREY_LT, C_GREY, C_WHITE
 } CID;
 
 //Fonts
@@ -35,7 +35,15 @@ typedef struct{
 void set_color(CID c);
 void set_font(Visuals *v, FID f);
 
-//general objects
+//general objects (many of the blocks build on each other)
+Rect rect_make(int x, int y, int w, int h);
+
+void draw_outline(Rect a, CID c);
+void draw_fill(Rect a, CID c);
+void draw_panel(Rect a, CID bg, CID border);
+void draw_button(Visuals *v, Rect a, CID background, CID border, CID fc, FID f, char *s);
+
+//text
 void draw_str(Visuals *v, int x, int y, char *s);
 void draw_text(Visuals *v, FID f, CID c, int x, int y, char *s);
 void draw_text_center(Visuals *v, FID f, CID c, int cx, int cy, char *s);
