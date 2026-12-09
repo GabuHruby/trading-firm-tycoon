@@ -16,7 +16,7 @@
 #include "save.h"
 
 #define SAVE_FILE "save.txt"
-#define FPS 33000 //30 FPS 
+#define FPS 330000 //3 FPS 
 #define AUTO_SAVE 30.0
 
 //found how to do using AI (talked to proffessor already and he said it was ok)

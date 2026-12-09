@@ -76,10 +76,30 @@ void draw_title(Visuals *v, Game *g){
 //DESK SCREEN
 void draw_desk(Visuals *v, Game *g){
 	draw_topbar(v, g);
-	//draw_cash(v, g);
-	//draw_trade_button(v, g);
+	draw_cash(v, g);
+	draw_trade_button(v, g);
 	//draw_producers(v, g);
 	//draw_newsbar(v, g);
+}
+
+void draw_cash(Visuals *v, Game *g){
+	Rect a = rect_cash();
+	char money[32], rate[32], click[32], buffer[96];
+
+	draw_panel(a, C_PANEL, C_BORDER);
+
+	format_money(g->cash, money);
+	sprintf(buffer, "$%s", money);
+	draw_text(v, F_BIG, C_WHITE, a.x + 16, a.y + 34, buffer);
+
+	format_money(g->income, rate);
+	format_money(game_click_value(g), click);
+	sprintf(buffer, "+$%s /s", rate);
+	draw_text(v, F_BODY, C_GREEN, a.x+16, a.y + 60, buffer);
+	sprintf(buffer, "$%s per click", click);
+	draw_text_right(v, F_BODY, C_GREY, a.x + a.w - 16, a.y + 34, buffer);
+
+	//active events will go here when I have time to make them.
 }
 
 
@@ -130,6 +150,23 @@ Rect rect_make(int x, int y, int w, int h){
 	return a;
 }
 
+void format_money(double val, char *buffer){
+	char *suffix[] = { "", " K", " M", " B", " T", " Qa", " Qi", " Sx" };
+	int k = 0; // number of suffixs in the suffix array
+	
+	if(val < 100.0){
+		sprintf(buffer, "%.0f", val);
+		return;
+	}
+
+	while (val >= 1000.0 && k < 7){
+		val /= 1000.0;
+		k++;
+	}
+	printf(buffer, "%.2f%s", val, suffix[k]);
+}
+	
+
 //ALL RECTS (need these so that I can use the same ones for collision detection!)
 
 Rect rect_title(int idx){
@@ -142,8 +179,9 @@ Rect rect_title(int idx){
 
 Rect rect_topbar(){ return rect_make(0, 0, WIN_W, WIN_H / 17 - 1); }
 Rect rect_tab(int i) { return rect_make(12 + i * (WIN_W/7.813), 8, WIN_W/8.33, WIN_H/25); }
-Rect rect_save(){ return rect_make(WIN_W - WIN_W/9.25, 8, WIN_H/10.4, WIN_H/25); }
+Rect rect_save(){ return rect_make(WIN_W - WIN_W/10, 8, WIN_H/10.4, WIN_H/25); }
 
+Rect rect_cash(){ return rect_make(12, 56, WIN_W/2.5, WIN_H/7.5); }
 
 void draw_button(Visuals *v, Rect a, CID bg, CID border, CID fc, FID f, char *s){
 	draw_panel(a, bg, border);

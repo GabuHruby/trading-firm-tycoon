@@ -42,13 +42,20 @@ void set_font(Visuals *v, FID f);
 //shared
 void draw_topbar(Visuals *v, Game *g);
 
+//desk
+void draw_cash(Visuals *v, Game *g);
+
 //general objects (many of the blocks build on each other)
 int rect_contains(Rect a, int x, int y);
 Rect rect_make(int x, int y, int w, int h);
+void format_money(double val, char *buffer);
+
 Rect rect_title(int idx);
 Rect rect_topbar();
 Rect rect_tab(int i);
 Rect rect_save();
+
+Rect rect_cash();
 
 void draw_outline(Rect a, CID c);
 void draw_fill(Rect a, CID c);

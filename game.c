@@ -55,3 +55,9 @@ void set_producer(Producer *p, char *name, double cost, double rate){
 void game_update(Game *g, double dt){
 	return;
 }
+
+double game_click_value(Game *g){
+	return (g->click_base * g->click_mult + 0.2*g->income);
+}
+
+

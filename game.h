@@ -83,4 +83,6 @@ void producers_init(Game *g);
 void game_init(Game *g);
 void game_update(Game *g, double dt);
 
+double game_click_value(Game *g);
+
 #endif
