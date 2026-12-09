@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include "input_handler.h"
 #include "visuals.h"
+#include "game.h"
 #include "save.h"
 
 Hit find_hit_panel(Game *g, int x, int y){
@@ -33,7 +34,7 @@ Hit find_hit_panel(Game *g, int x, int y){
 			if(rect_contains(rect_title(0), x, y)){
 				hit.type = HIT_TITLE_NEW;
 				return hit;
-			}else if(rect_contains(rect_title(1), x, y)){
+			}else if(rect_contains(rect_title(1), x, y) && g->save_exists){
 				hit.type = HIT_TITLE_CONTINUE;
 				return hit;
 			}else if(rect_contains(rect_title(2), x, y)){
@@ -76,6 +77,9 @@ void handle_click(Game *g, int x, int y, int *running, char *SAVE_FILE){
 			g->screen = SCREEN_DESK;
 			break;
 		case HIT_TITLE_CONTINUE:
+			game_init(g);
+			save_load(g, SAVE_FILE);
+			g->screen = SCREEN_DESK;
 			break;
 		case HIT_TITLE_QUIT:
 			*running = 0;
@@ -84,7 +88,9 @@ void handle_click(Game *g, int x, int y, int *running, char *SAVE_FILE){
 			g->screen = h.index;
 			break;
 		case HIT_SAVE:
-			save_write(g, SAVE_FILE);
+			if(save_write(g, SAVE_FILE)){
+				game_set_news(g, "Firm saved.", 3.0);
+			}
 			break;
 		case HIT_TRADE:
 			game_click_trade(g);
@@ -99,7 +105,32 @@ void handle_click(Game *g, int x, int y, int *running, char *SAVE_FILE){
 }
 
 void handle_key(Game *g, char c, int *running, char *SAVE_FILE){
-	return;
+	if(g->screen == SCREEN_TITLE){
+		if(c=='q'){
+			*running = 0;
+		}
+		return;
+	}
+
+	switch(c){
+		case '1': g->screen = SCREEN_DESK; break;
+		case '2': game_set_news(g, "RESEAERCH PAGE STILL UNDER CONSTRUCTION!", 3.0); break;
+		case '3': game_set_news(g, "IPO PAGE STILL UNDER CONSTRUCTION!", 3.0); break;
+		case 's':
+			if(save_write(g, SAVE_FILE)){
+				game_set_news(g, "Firm saved.", 3.0);
+				break;
+			}
+		case 'd':
+			g->cash += 1e6;
+			g->run_earned += 1e6;
+			game_set_news(g, "WHERE DID THAT COME FROM: +$1 M", 3.0);
+			break;
+		case 'q':
+			save_write(g, SAVE_FILE);
+			*running = 0;
+			break;
+		}
 }
 
 

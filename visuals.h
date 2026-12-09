@@ -41,6 +41,7 @@ void set_font(Visuals *v, FID f);
 
 //shared
 void draw_topbar(Visuals *v, Game *g);
+void draw_newsbar(Visuals *v, Game *g);
 
 //desk
 void draw_cash(Visuals *v, Game *g);
@@ -55,6 +56,7 @@ int visual_producer_visible(Game *g, int i);
 
 Rect rect_title(int idx);
 Rect rect_topbar();
+Rect rect_newsbar();
 Rect rect_tab(int i);
 Rect rect_save();
 

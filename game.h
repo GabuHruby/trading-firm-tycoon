@@ -89,5 +89,6 @@ void game_recompute_income(Game *g);
 
 double game_click_value(Game *g);
 double game_bulk_cost(Game *g, int i, int k); //prod i, amount k
+void game_set_news(Game *g, char *msg, int i);
 
 #endif

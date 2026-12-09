@@ -80,7 +80,7 @@ void draw_desk(Visuals *v, Game *g){
 	draw_cash(v, g);
 	draw_trade_button(v, g);
 	draw_producers(v, g);
-	//draw_newsbar(v, g);
+	draw_newsbar(v, g);
 }
 
 void draw_cash(Visuals *v, Game *g){
@@ -227,6 +227,20 @@ void draw_topbar(Visuals *v, Game *g){
 	draw_button(v, rect_save(), C_PANEL, C_BORDER, C_GREY, F_BODY, "S Save");
 }
 
+void draw_newsbar(Visuals *v, Game *g){
+	Rect a = rect_newsbar();
+	draw_fill(a, C_PANEL);
+	set_color(C_BORDER);
+	gfx_line(0, a.y, WIN_W, a.y);
+
+	if(g->time < g->news_wait && g->news[0] != '\0'){
+		draw_text(v, F_BOLD, C_GOLD, 16, (a.y+a.h/2) + v->fh / 2, "NEWS");
+		draw_text(v, F_BODY, C_TEXT, 66, (a.y+a.h/2) + v->fh / 2, g->news);
+	}else{
+		draw_text(v, F_BODY, C_GREY_LT, 16, (a.y+a.h/2) + v->fh / 2, "1/2/3 switch screens      S save   Q quit");
+	}
+}
+
 
 //GENERAL OBJECT CREATORS
 int rect_contains(Rect a, int x, int y){
@@ -272,6 +286,7 @@ Rect rect_title(int idx){
 }
 
 Rect rect_topbar(){ return rect_make(0, 0, WIN_W, WIN_H / 17 - 1); }
+Rect rect_newsbar(){ return rect_make(0, WIN_H - 36, WIN_W, 36); }
 Rect rect_tab(int i) { return rect_make(12 + i * (WIN_W/7.813), 8, WIN_W/8.33, WIN_H/25); }
 Rect rect_save(){ return rect_make(WIN_W - WIN_W/10, 8, WIN_H/10.4, WIN_H/25); }
 

@@ -101,6 +101,12 @@ void game_buy_producer(Game *g, int i){
 	game_recompute_income(g);
 
 	sprintf(msg, "Hired %d x %s", g->buy_amount, g->producers[i].name);
-	//game_set_news(g, msg, 2.0);
+	game_set_news(g, msg, 2.0);
+}
+
+void game_set_news(Game *g, char *msg, int i){
+	//i is how long it will stay until
+	sprintf(g->news, "%s", msg);
+	g->news_wait = g->time + i;
 }
 
