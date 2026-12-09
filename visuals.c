@@ -14,6 +14,7 @@ void set_color(CID c){
 	switch(c){
 		case C_BG: gfx_color(10, 20, 30); break;
 		case C_PANEL: gfx_color(20, 30, 35); break;
+		case C_PANEL_HI: gfx_color(35, 40, 50); break;
 		case C_BORDER: gfx_color(50, 55, 60); break;
 		case C_TEXT: gfx_color(230, 240, 240); break;
 		case C_GREEN: gfx_color(60, 185, 80); break;
@@ -102,7 +103,34 @@ void draw_cash(Visuals *v, Game *g){
 	//active events will go here when I have time to make them.
 }
 
+void draw_trade_button(Visuals *v, Game *g){
+	Rect a = rect_trade();
+	int pressed = (g->time - g->last_click) < 0.12;
+	int offset = pressed ? 3 : 0;
+	Rect face = rect_make(a.x + offset, a.y + offset, a.w - 3, a.h - 3);
+	XPoint arrow[3];
+	char buffer[48];
+	int cx = face.x+face.w/2;
+	int cy = face.y+face.h/2;
 
+	//draw_fill
+	if(!pressed){
+		draw_fill(rect_make(a.x + 3, a.y + 3, a.w-3, a.h-3), C_GREEN_DK);
+	}
+	draw_panel(face, pressed ? C_GREEN_DK : C_PANEL_HI, C_GREEN);
+
+	// up arrow
+	arrow[0].x = cx; arrow[0].y = cy - 60;
+	arrow[1].x = cx - 25; arrow[1].y = cy - 28;
+	arrow[2].x = cx + 25; arrow[2].y = cy - 28;
+	set_color(C_GREEN);
+	gfx_fill_polygon(arrow, 3);
+	gfx_fill_rectangle(cx - 9, cy - 30, 20, 20);
+
+	draw_text_center(v, F_BIG, C_GREEN, cx, cy+10, "EXECUTE TRADE");
+	sprintf(buffer, "%d trades executed", g->tot_clicks);
+	draw_text_center(v, F_SMALL, C_GREY_LT, cx, cy + 50, buffer);
+}
 
 //RESEARCH SCREEN
 void draw_research(Visuals *v, Game *g){
@@ -182,6 +210,7 @@ Rect rect_tab(int i) { return rect_make(12 + i * (WIN_W/7.813), 8, WIN_W/8.33, W
 Rect rect_save(){ return rect_make(WIN_W - WIN_W/10, 8, WIN_H/10.4, WIN_H/25); }
 
 Rect rect_cash(){ return rect_make(12, 56, WIN_W/2.5, WIN_H/7.5); }
+Rect rect_trade(){ return rect_make(12, 166, WIN_W/2.5, WIN_H/2); }
 
 void draw_button(Visuals *v, Rect a, CID bg, CID border, CID fc, FID f, char *s){
 	draw_panel(a, bg, border);

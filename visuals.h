@@ -19,7 +19,7 @@ typedef struct { int x, y, w, h; } Rect;
 
 //All colors
 typedef enum{
-	C_BG, C_PANEL, C_BORDER, C_TEXT, C_GREEN, C_GREEN_DK, C_RED, C_RED_DK, C_GOLD, C_GOLD_DK, C_BLUE, C_BLUE_DK, C_GREY_LT, C_GREY, C_WHITE
+	C_BG, C_PANEL, C_PANEL_HI, C_BORDER, C_TEXT, C_GREEN, C_GREEN_DK, C_RED, C_RED_DK, C_GOLD, C_GOLD_DK, C_BLUE, C_BLUE_DK, C_GREY_LT, C_GREY, C_WHITE
 } CID;
 
 //Fonts
@@ -44,6 +44,7 @@ void draw_topbar(Visuals *v, Game *g);
 
 //desk
 void draw_cash(Visuals *v, Game *g);
+void draw_trade_button(Visuals *v, Game *g);
 
 //general objects (many of the blocks build on each other)
 int rect_contains(Rect a, int x, int y);
@@ -56,6 +57,7 @@ Rect rect_tab(int i);
 Rect rect_save();
 
 Rect rect_cash();
+Rect rect_trade();
 
 void draw_outline(Rect a, CID c);
 void draw_fill(Rect a, CID c);
