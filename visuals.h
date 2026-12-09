@@ -39,10 +39,16 @@ typedef struct{
 void set_color(CID c);
 void set_font(Visuals *v, FID f);
 
+//shared
+void draw_topbar(Visuals *v, Game *g);
+
 //general objects (many of the blocks build on each other)
 int rect_contains(Rect a, int x, int y);
 Rect rect_make(int x, int y, int w, int h);
 Rect rect_title(int idx);
+Rect rect_topbar();
+Rect rect_tab(int i);
+Rect rect_save();
 
 void draw_outline(Rect a, CID c);
 void draw_fill(Rect a, CID c);
@@ -53,6 +59,7 @@ void draw_button(Visuals *v, Rect a, CID background, CID border, CID fc, FID f, 
 void draw_str(Visuals *v, int x, int y, char *s);
 void draw_text(Visuals *v, FID f, CID c, int x, int y, char *s);
 void draw_text_center(Visuals *v, FID f, CID c, int cx, int cy, char *s);
+void draw_text_right(Visuals *v, FID f, CID c, int right, int y, char *s);
 
 //main screen 
 void draw_title(Visuals *v, Game *g);

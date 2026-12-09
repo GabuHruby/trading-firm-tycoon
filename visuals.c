@@ -75,8 +75,14 @@ void draw_title(Visuals *v, Game *g){
 
 //DESK SCREEN
 void draw_desk(Visuals *v, Game *g){
-	return;
+	draw_topbar(v, g);
+	//draw_cash(v, g);
+	//draw_trade_button(v, g);
+	//draw_producers(v, g);
+	//draw_newsbar(v, g);
 }
+
+
 
 //RESEARCH SCREEN
 void draw_research(Visuals *v, Game *g){
@@ -87,6 +93,31 @@ void draw_research(Visuals *v, Game *g){
 void draw_ipo(Visuals *v, Game *g){
 	return;
 }
+
+//Shared object (Topbar and Newbar)
+void draw_topbar(Visuals *v, Game *g){
+	char *names[3] = { "1 Desk", "2 Research", "3 IPO" };
+	int active;
+	
+	draw_fill(rect_topbar(), C_PANEL);
+	set_color(C_BORDER);
+	gfx_line(0, WIN_H/17, WIN_W, WIN_H/17);
+
+	for(int i = 0; i < 3; i++){
+		active = 0;
+		if(g->screen == SCREEN_DESK + i){
+			draw_button(v, rect_tab(i), C_BLUE_DK, C_BLUE, C_BLUE, F_BOLD, names[i]);
+		}else{
+			draw_button(v, rect_tab(i), C_PANEL, C_BORDER, C_GREY, F_BOLD, names[i]);
+		}
+	}
+
+	char right_text[64];
+	sprintf(right_text, "Reputation %d (+d%%)", g->rep, g->rep * 2);
+	draw_text_right(v, F_BODY, C_GOLD, rect_save().x - WIN_W/62.5, WIN_H/26.8, right_text);
+	draw_button(v, rect_save(), C_PANEL, C_BORDER, C_GREY, F_BODY, "S Save");
+}
+
 
 //GENERAL OBJECT CREATORS
 int rect_contains(Rect a, int x, int y){
@@ -108,6 +139,11 @@ Rect rect_title(int idx){
 	int start_y = WIN_H / 2.1;
 	return rect_make(start_x, start_y + idx * 80, objects_w, button_h);
 }
+
+Rect rect_topbar(){ return rect_make(0, 0, WIN_W, WIN_H / 17 - 1); }
+Rect rect_tab(int i) { return rect_make(12 + i * (WIN_W/7.813), 8, WIN_W/8.33, WIN_H/25); }
+Rect rect_save(){ return rect_make(WIN_W - WIN_W/9.25, 8, WIN_H/10.4, WIN_H/25); }
+
 
 void draw_button(Visuals *v, Rect a, CID bg, CID border, CID fc, FID f, char *s){
 	draw_panel(a, bg, border);
@@ -152,6 +188,13 @@ void draw_text_center(Visuals *v, FID f, CID c, int cx, int cy, char *s){
 	int left_x = cx - (strlen(s) * v->fw) / 2;
 	int base_y = cy + (v->fh) / 2;
 	draw_str(v, left_x, base_y, s);
+}
+
+void draw_text_right(Visuals *v, FID f, CID c, int right, int y, char *s){
+	use_font(v, f);
+	set_color(c);
+	int left_x = right - strlen(s) * v->fw;
+	draw_str(v, left_x, y, s);
 }
 
 //PUBLIC funcs
