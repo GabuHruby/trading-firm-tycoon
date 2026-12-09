@@ -252,7 +252,7 @@ void format_money(double val, char *buffer){
 		val /= 1000.0;
 		k++;
 	}
-	printf(buffer, "%.2f%s", val, suffix[k]);
+	sprintf(buffer, "%.2f%s", val, suffix[k]);
 }
 
 int visual_producer_visible(Game *g, int i){

@@ -51,10 +51,10 @@ int main(){
 		while(gfx_event_waiting()){
 			char c = gfx_wait();
 			if(c == 1){
-				handle_click(&g, gfx_xpos(), gfx_ypos(), &running);
+				handle_click(&g, gfx_xpos(), gfx_ypos(), &running, SAVE_FILE);
 			}
 			else{
-				handle_key(&g, c, &running);
+				handle_key(&g, c, &running, SAVE_FILE);
 			}
 		}
 

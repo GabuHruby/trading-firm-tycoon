@@ -83,6 +83,10 @@ void producers_init(Game *g);
 void game_init(Game *g);
 void game_update(Game *g, double dt);
 
+void game_click_trade(Game *g);
+void game_buy_producer(Game *g, int i);
+void game_recompute_income(Game *g);
+
 double game_click_value(Game *g);
 double game_bulk_cost(Game *g, int i, int k); //prod i, amount k
 

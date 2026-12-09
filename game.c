@@ -54,7 +54,11 @@ void set_producer(Producer *p, char *name, double cost, double rate){
 }
 
 void game_update(Game *g, double dt){
-	return;
+	double earned = g->income *dt;
+	
+	g->time += dt;
+	g->cash += earned;
+	g->run_earned += earned;
 }
 
 double game_click_value(Game *g){
@@ -64,5 +68,39 @@ double game_click_value(Game *g){
 double game_bulk_cost(Game *g, int i, int k){
 	Producer *p = &g->producers[i];
 	return p->base_cost * pow(1.15, p->count) * (pow(1.15, k) - 1) / 0.15;
+}
+
+void game_recompute_income(Game *g){
+	double total = 0.0;
+
+	for(int i = 0; i < NUM_PROD; i++){
+		Producer *p = &g->producers[i];
+		total += p->count * p->base_rate * p->mult;
+	}
+	total *= 1.0 + 0.02 * g->rep;
+	total *= g->global_mult;
+	//multiply by event when implement
+	g->income = total;
+}
+
+void game_click_trade(Game *g){
+	double v = game_click_value(g);
+	g->cash += v;
+	g->run_earned += v;
+	g->tot_clicks++;
+	g->last_click = g->time;
+}
+
+void game_buy_producer(Game *g, int i){
+	double cost = game_bulk_cost(g, i, g->buy_amount);
+	char msg[96];
+
+	if(g->cash<cost)return ;
+	g->cash -= cost;
+	g->producers[i].count += g->buy_amount;
+	game_recompute_income(g);
+
+	sprintf(msg, "Hired %d x %s", g->buy_amount, g->producers[i].name);
+	//game_set_news(g, msg, 2.0);
 }
 

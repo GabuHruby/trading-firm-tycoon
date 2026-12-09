@@ -10,7 +10,7 @@
 #define WIN_H 700
 #define WIN_W 1000
 
-typedef enum { HIT_NONE, HIT_TITLE_NEW, HIT_TITLE_CONTINUE, HIT_TITLE_QUIT }  HitType;
+typedef enum { HIT_NONE, HIT_TITLE_NEW, HIT_TITLE_CONTINUE, HIT_TITLE_QUIT, HIT_TAB, HIT_SAVE, HIT_TRADE, HIT_BUY_AMT, HIT_PROD }  HitType;
 
 typedef struct { HitType type; int index; } Hit;
 
