@@ -45,11 +45,13 @@ void draw_topbar(Visuals *v, Game *g);
 //desk
 void draw_cash(Visuals *v, Game *g);
 void draw_trade_button(Visuals *v, Game *g);
+void draw_producers(Visuals *v, Game *g);
 
 //general objects (many of the blocks build on each other)
 int rect_contains(Rect a, int x, int y);
 Rect rect_make(int x, int y, int w, int h);
 void format_money(double val, char *buffer);
+int visual_producer_visible(Game *g, int i);
 
 Rect rect_title(int idx);
 Rect rect_topbar();
@@ -58,6 +60,9 @@ Rect rect_save();
 
 Rect rect_cash();
 Rect rect_trade();
+Rect rect_hire_header();
+Rect rect_buy_amt(int i);
+Rect rect_producer(int i);
 
 void draw_outline(Rect a, CID c);
 void draw_fill(Rect a, CID c);

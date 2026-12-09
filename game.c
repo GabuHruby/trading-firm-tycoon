@@ -5,6 +5,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include "math.h"
 #include "game.h"
 #include "upgrades.h"
 
@@ -60,4 +61,8 @@ double game_click_value(Game *g){
 	return (g->click_base * g->click_mult + 0.2*g->income);
 }
 
+double game_bulk_cost(Game *g, int i, int k){
+	Producer *p = &g->producers[i];
+	return p->base_cost * pow(1.15, p->count) * (pow(1.15, k) - 1) / 0.15;
+}
 

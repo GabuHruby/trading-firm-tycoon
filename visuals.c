@@ -79,7 +79,7 @@ void draw_desk(Visuals *v, Game *g){
 	draw_topbar(v, g);
 	draw_cash(v, g);
 	draw_trade_button(v, g);
-	//draw_producers(v, g);
+	draw_producers(v, g);
 	//draw_newsbar(v, g);
 }
 
@@ -131,6 +131,67 @@ void draw_trade_button(Visuals *v, Game *g){
 	sprintf(buffer, "%d trades executed", g->tot_clicks);
 	draw_text_center(v, F_SMALL, C_GREY_LT, cx, cy + 50, buffer);
 }
+
+void draw_producers(Visuals *v, Game *g){
+	int amounts[3] = {1, 10, 100};
+	Rect h = rect_hire_header();
+	char buffer[64], money[32];
+
+	//header
+	draw_text(v, F_BOLD, C_TEXT, h.x + 2, h.y + 21, "HIRE AND BUILD");
+	for(int i = 0; i < 3; i++){
+		int on = (g->buy_amount == amounts[i]);
+		sprintf(buffer, "x%d", amounts[i]);
+		if(on){
+			draw_button(v, rect_buy_amt(i), C_BLUE_DK, C_BLUE, C_BLUE, F_BOLD, buffer);
+		}else{
+			draw_button(v, rect_buy_amt(i), C_PANEL, C_BORDER, C_GREY, F_BOLD, buffer);
+		}
+	}
+
+	//producers
+	for(int i = 0; i < NUM_PROD; i++){
+		Producer *p = &g->producers[i];
+		Rect a = rect_producer(i);
+		double cost, rate;
+		int allowed;
+		Rect icon = rect_make(a.x + 10, a.y + 10, 44, 44);
+		char letter[2];
+
+		if(!visual_producer_visible(g, i)){
+			draw_panel(a, C_BG, C_PANEL_HI);
+			draw_text_center(v, F_BODY, C_GREY, a.x + a.w/2, a.y + a.h/2, "??? keep hiring to unlock");
+			continue;
+		}
+		
+		cost = game_bulk_cost(g, i, g->buy_amount);
+		allowed = g->cash >= cost;
+		rate = p->count * p->base_rate * p->mult;
+
+		if(allowed){
+			draw_panel(a, C_PANEL_HI, C_GREEN_DK);
+		}else{	
+			draw_panel(a, C_PANEL, C_BORDER);
+		}
+		
+		//letter icon
+		letter[0] = p->name[0]; letter[1] = '\0';
+		draw_button(v, icon, allowed ? C_GREEN_DK : C_BLUE_DK, allowed ? C_GREEN : C_BLUE, allowed ? C_GREEN : C_BLUE, F_BIG, letter);
+		draw_text(v, F_BOLD, C_TEXT, a.x + 65, a.y + 25, p->name);
+		format_money(rate, money);
+		sprintf(buffer, "owned %d   +$%s /s", p->count, money);
+	   	draw_text(v, F_SMALL, C_GREY, a.x + 65, a.y + 50, buffer);
+		
+		format_money(cost, money);
+		sprintf(buffer, "$%s", money);
+		draw_text_right(v, F_BIG, allowed ? C_GREEN : C_RED, a.x + a.w - 14, a.y + 30, buffer);
+		if(g->buy_amount > 1){
+			sprintf(buffer, "for x%d", g->buy_amount);
+			draw_text_right(v, F_SMALL, C_GREY, a.x+a.w-15, a.y+50, buffer);
+		}
+	}	
+}
+
 
 //RESEARCH SCREEN
 void draw_research(Visuals *v, Game *g){
@@ -193,6 +254,11 @@ void format_money(double val, char *buffer){
 	}
 	printf(buffer, "%.2f%s", val, suffix[k]);
 }
+
+int visual_producer_visible(Game *g, int i){
+	if( i < 2 ) return 1;
+	return g->producers[i].count > 0 || g->producers[i-1].count > 0;
+}
 	
 
 //ALL RECTS (need these so that I can use the same ones for collision detection!)
@@ -210,7 +276,10 @@ Rect rect_tab(int i) { return rect_make(12 + i * (WIN_W/7.813), 8, WIN_W/8.33, W
 Rect rect_save(){ return rect_make(WIN_W - WIN_W/10, 8, WIN_H/10.4, WIN_H/25); }
 
 Rect rect_cash(){ return rect_make(12, 56, WIN_W/2.5, WIN_H/7.5); }
-Rect rect_trade(){ return rect_make(12, 166, WIN_W/2.5, WIN_H/2); }
+Rect rect_trade(){ return rect_make(12, 166, WIN_W/2.5, WIN_H/1.455); }
+Rect rect_hire_header(){ return rect_make(424, 56, 565, 30); }
+Rect rect_buy_amt(int i){ return rect_make(WIN_W-8-(3-i)*64, 55, 60, 30); }
+Rect rect_producer(int i){ return rect_make(424, 94 + i*70, 565, 64); }
 
 void draw_button(Visuals *v, Rect a, CID bg, CID border, CID fc, FID f, char *s){
 	draw_panel(a, bg, border);

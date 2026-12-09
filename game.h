@@ -84,5 +84,6 @@ void game_init(Game *g);
 void game_update(Game *g, double dt);
 
 double game_click_value(Game *g);
+double game_bulk_cost(Game *g, int i, int k); //prod i, amount k
 
 #endif
